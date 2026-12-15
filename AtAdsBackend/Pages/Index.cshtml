@@ -1,10 +1,27 @@
 ﻿@page
+@using System.Globalization
 @model IndexModel
 @{
     ViewData["Title"] = "Início";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4 mb-3">Pacotes Turísticos</h1>
+    <hr/>
+    <div class="d-flex flex-row flex-wrap gap-3 justify-content-center">
+        @foreach (var pacote in Model.PacoteTuristicos)
+        {
+            <div class="card d-flex flex-column p-2 gap-2" style="width: 20em;">
+                <strong class="text-capitalize">@pacote.Titulo</strong>
+                <span class="text-success">R$ @pacote.Preco.ToString("F2")</span>
+                <div class="d-flex flex-row flex-wrap gap-1">
+                    @foreach (var destino in pacote.Destinos)
+                    {
+                        <div class="badge bg-info">@destino.Nome | @destino.Pais</div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+    <hr/>
 </div>
