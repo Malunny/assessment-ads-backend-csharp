@@ -1,0 +1,25 @@
+@page "/cliente/cadastrar"
+@model AtAdsBackend.Pages.CadastrarCliente
+
+@{
+    ViewData["Title"] = "Cadastrar Cliente";
+}
+
+<div class="container">
+    <h2 class="text-center">Cadastrar Cliente</h2>
+    <form method="post" class="container-sm d-flex flex-column gap-1">
+        <label for="nome" class="form-label">Nome</label>
+        <input type="text" id="nome" asp-for="PedidoDeCadastro.Nome" class="form-control"/>
+        <span asp-validation-for="PedidoDeCadastro.Nome" class="text-danger-emphasis"></span>
+        <label for="email" class="form-label">Email</label>
+        <input type="text" id="email" asp-for="PedidoDeCadastro.Email" class="form-control"/>
+        <span asp-validation-for="PedidoDeCadastro.Email" class="text-danger-emphasis"></span>
+    
+        <button type="submit" class="btn btn-primary">Criar</button>
+        <span class="text-success">@TempData["Sucesso"]</span>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
