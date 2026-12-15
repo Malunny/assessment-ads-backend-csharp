@@ -1,10 +1,12 @@
 using AtAdsBackend;
+using AtAdsBackend.Servicos;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddDbContext<ContextoDados>();
+builder.Services.AddTransient<ClienteServico>();
 
 var app = builder.Build();
 
