@@ -7,13 +7,9 @@ namespace AtAdsBackend.Servicos;
 public class PacoteTuristicoServico
 {
     private ContextoDados _contextoDados;
-    private ClienteServico _clienteServico;
-    private ReservaServico _reservaServico;
-    public PacoteTuristicoServico(ContextoDados contextoDados, ClienteServico clienteServico, ReservaServico reservaServico)
+    public PacoteTuristicoServico(ContextoDados contextoDados)
     {
         _contextoDados = contextoDados;
-        _clienteServico = clienteServico;
-        _reservaServico = reservaServico;
     }
 
     public List<PacoteTuristico> PegarTodos()
