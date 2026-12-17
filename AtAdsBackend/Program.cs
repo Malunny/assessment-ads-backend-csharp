@@ -7,6 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 builder.Services.AddDbContext<ContextoDados>();
 builder.Services.AddTransient<ClienteServico>();
+builder.Services.AddTransient<PacoteTuristicoServico>();
+builder.Services.AddTransient<ReservaServico>();
 
 var app = builder.Build();
 
