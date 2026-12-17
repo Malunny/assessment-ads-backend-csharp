@@ -37,4 +37,14 @@ public class ClienteServico
         
         return cliente;
     }
+
+    public List<Cliente> PegarTodos()
+    {
+        var clientes = _contextoDados
+            .Clientes
+            .Include(cliente => cliente.Reservas)
+            .ToList();
+        
+        return clientes;
+    }
 }
