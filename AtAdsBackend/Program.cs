@@ -9,6 +9,7 @@ builder.Services.AddDbContext<ContextoDados>();
 builder.Services.AddTransient<ClienteServico>();
 builder.Services.AddTransient<PacoteTuristicoServico>();
 builder.Services.AddTransient<ReservaServico>();
+builder.Services.AddTransient<DestinoServico>();
 
 var app = builder.Build();
 
