@@ -17,6 +17,7 @@ public class DestinoServico
     {
         return _contextoDados
             .Destinos
+            .Include(destino => destino.PacoteTuristicos)
             .ToList();
     }
 

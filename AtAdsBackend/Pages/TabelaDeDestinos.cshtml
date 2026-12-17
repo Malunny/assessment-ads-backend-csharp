@@ -1,0 +1,33 @@
+@page "/destinos"
+@model AtAdsBackend.Pages.TabelaDeDestinos
+
+@{
+    ViewData["Title"] = "Tabela de Destinos";
+}
+
+<div class="container">
+    <h2 class="text-center">Tabela de Destinos</h2>
+    <table class="table table-bordered table-striped">
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>País</th>
+            <th>Participante dos Pacotes Turísticos</th>
+            <th>Opções</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var destino in Model.Destinos)
+        {
+            <tr>
+                <td>@destino.Nome</td>
+                <td>@destino.Pais</td>
+                <td>@string.Join(", ", destino.PacoteTuristicos.Select(pacote => pacote.Titulo))</td>
+                <td>
+                    <a asp-page="/ControleDeDestino" asp-route-destinoId="@destino.Id">Editar</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
