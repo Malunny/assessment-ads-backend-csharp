@@ -1,16 +1,20 @@
-@page
+@page "/destinos/controlar/{destinoId:int}"
 @model AtAdsBackend.Pages.ControleDeDestino
 
 @{
     ViewData["Title"] = "Controle de Destinos";
 }
 
-<div class="container">
+<div class="container-sm">
     <form method="post" class="d-flex gap-2 flex-column">
         <label for="nome" class="form-label">Nome</label>
         <input type="text" asp-for="PedidoDeSalvarDestino.Nome" id="nome" class="form-control"/>
+        <span asp-validation-for="PedidoDeSalvarDestino.Nome" class="text-danger-emphasis"></span>
         <label for="pais" class="form-label">País</label>
         <input type="text" asp-for="PedidoDeSalvarDestino.Pais" id="pais" class="form-control"/>
+        <span asp-validation-for="PedidoDeSalvarDestino.Pais" class="text-danger-emphasis"></span>
         <button type="submit" class="btn btn-primary">Salvar</button>
+        <span class="text-danger">@Model.TempData["Erro"]</span>
+        <span class="text-success">@Model.TempData["Sucesso"]</span>
     </form>
 </div>

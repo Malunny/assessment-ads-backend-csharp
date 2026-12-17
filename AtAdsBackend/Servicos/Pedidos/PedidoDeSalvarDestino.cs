@@ -9,7 +9,4 @@ public class PedidoDeSalvarDestino
     public string Nome { get; set; }
     [Required(ErrorMessage = "Informe o país do destino.")]
     public string Pais { get; set; }
-
-    [Required(ErrorMessage = "Informe os pontos turísticos do destino.")]
-    public ICollection<int> PacotesTuristicos { get; set; } = new List<int>();
 }

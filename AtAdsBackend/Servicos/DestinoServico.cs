@@ -20,25 +20,62 @@ public class DestinoServico
             .ToList();
     }
 
+    public Destino PegarPorId(int id)
+    {
+        var destino = _contextoDados.Destinos.FirstOrDefault(x => x.Id == id);
+
+        if (destino == null)
+        {
+            throw new Exception($"Destino de id {id} não encontrado.");
+        }
+        
+        return destino;
+    }
+
     public void SalvarDestino(PedidoDeSalvarDestino pedidoDeSalvarDestino)
     {
-        var destino = ConverterPedidoDeSalvarDestinoParaModelo(pedidoDeSalvarDestino);
+        Destino destino;
         
-        RastrearDestinoParaSalvar(destino);
+        if (pedidoDeSalvarDestino.Id != 0)
+        {
+            destino = PegarPorId(pedidoDeSalvarDestino.Id);
+            var destinoAtualizador = new Destino
+            {
+                Id = pedidoDeSalvarDestino.Id,
+                Nome = pedidoDeSalvarDestino.Nome,
+                Pais = pedidoDeSalvarDestino.Pais,
+            };
+            
+            AtualizarDestino(destino, destinoAtualizador);
+            _contextoDados.Destinos.Update(destino);
+        }
+        else
+        {
+            destino = new Destino
+            {
+                Id = pedidoDeSalvarDestino.Id,
+                Nome = pedidoDeSalvarDestino.Nome,
+                Pais = pedidoDeSalvarDestino.Pais,
+            };
+            _contextoDados.Destinos.Add(destino);
+        }
         
         _contextoDados.SaveChanges();
     }
 
-    private void RastrearDestinoParaSalvar(Destino destino)
+    private void AtualizarDestino(Destino destinoParaAtualizar, Destino atualizador)
     {
-        if (destino.Id == 0)
-            _contextoDados.Destinos.Entry(destino).State = EntityState.Added;
-        else
-            _contextoDados.Destinos.Entry(destino).State = EntityState.Modified;
+        destinoParaAtualizar.Nome = atualizador.Nome;
+        destinoParaAtualizar.Pais = atualizador.Pais;
     }
 
-    private Destino ConverterPedidoDeSalvarDestinoParaModelo(PedidoDeSalvarDestino pedidoDeSalvarDestino)
+    private Destino TransformarPedidoDeSalvarEmEntidade(PedidoDeSalvarDestino pedidoDeSalvarDestino)
     {
+        if (pedidoDeSalvarDestino.Id != 0)
+        {
+            return PegarPorId(pedidoDeSalvarDestino.Id);
+        }
+        
         var destino = new Destino
         {
             Id = pedidoDeSalvarDestino.Id,
