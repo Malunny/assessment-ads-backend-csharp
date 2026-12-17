@@ -1,0 +1,30 @@
+@page "/pacotesTuristicos/reservar"
+@model AtAdsBackend.Pages.RealizarReserva
+
+@{
+    ViewData["Title"] = "Realizar Reserva";
+}
+
+<div class="container">
+    <h2 class="text-center">Realizar Reserva</h2>
+    <form method="post" class="container-sm d-flex flex-column gap-1">
+        <label for="dataDesejada" class="form-label">Data Desejada</label>
+        <input type="datetime-local" asp-for="PedidoReserva.DataDesejada" id="dataDesejada" class="form-control"/>
+        <label for="pacoteTuristicoId" class="form-label">Pacote turístico</label>
+        <select asp-for="PedidoReserva.PacoteTuristicoId" id="pacoteTuristicoId" class="form-control">
+            @foreach (var pacoteTuristico in Model.PacoteTuristicos)
+            {
+                <option value="@pacoteTuristico.Id">@pacoteTuristico.Titulo - R$ @pacoteTuristico.Preco.ToString("F2")</option>
+            }
+        </select>
+        <label for="clienteId" class="form-label">Cliente</label>
+        <select asp-for="PedidoReserva.ClienteId" id="clienteId" class="form-control">
+            @foreach (var cliente in Model.Clientes)
+            {
+                <option value="@cliente.Id">@cliente.Nome - @cliente.Email</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-primary">Realizar</button>
+        <span class="text-danger">@TempData["Erro"]</span>
+    </form>
+</div>
