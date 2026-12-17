@@ -13,10 +13,12 @@ public class RealizarReserva(ReservaServico reservaServico,
     [BindProperty] public PedidoReserva PedidoReserva { get; set; } = new();
     public List<PacoteTuristico> PacoteTuristicos { get; set; } = new();
     public List<Cliente> Clientes { get; set; } = new();
-    public void OnGet()
+    public int PacotePreSelecionado { get; set; } = 0;
+    public void OnGet(int pacoteId)
     {
         PacoteTuristicos = pacoteTuristicoServico.PegarTodos();
         Clientes = clienteServico.PegarTodos();
+        PacotePreSelecionado = pacoteId;
     }
 
     public void OnPost()

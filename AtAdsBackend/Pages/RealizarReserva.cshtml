@@ -1,4 +1,4 @@
-@page "/pacotesTuristicos/reservar"
+@page "/pacotesTuristicos/reservar/{pacoteId:int}"
 @model AtAdsBackend.Pages.RealizarReserva
 
 @{
@@ -14,7 +14,14 @@
         <select asp-for="PedidoReserva.PacoteTuristicoId" id="pacoteTuristicoId" class="form-control">
             @foreach (var pacoteTuristico in Model.PacoteTuristicos)
             {
-                <option value="@pacoteTuristico.Id">@pacoteTuristico.Titulo - R$ @pacoteTuristico.Preco.ToString("F2")</option>
+                @if (pacoteTuristico.Id == Model.PacotePreSelecionado)
+                {
+                    <option value="@pacoteTuristico.Id">@pacoteTuristico.Titulo - R$ @pacoteTuristico.Preco.ToString("F2")</option>
+                }
+                else
+                {
+                    <option selected value="@pacoteTuristico.Id">@pacoteTuristico.Titulo - R$ @pacoteTuristico.Preco.ToString("F2")</option>
+                }
             }
         </select>
         <label for="clienteId" class="form-label">Cliente</label>
