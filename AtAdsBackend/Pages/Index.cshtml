@@ -11,14 +11,23 @@
     <div class="d-flex flex-row flex-wrap gap-3 justify-content-center">
         @foreach (var pacote in Model.PacoteTuristicos)
         {
-            <div class="card d-flex flex-column p-2 gap-2" style="width: 20em;">
-                <strong class="text-capitalize">@pacote.Titulo</strong>
-                <span class="text-success">R$ @pacote.Preco.ToString("F2")</span>
-                <div class="d-flex flex-row flex-wrap gap-1">
-                    @foreach (var destino in pacote.Destinos)
-                    {
-                        <div class="badge bg-info">@destino.Nome | @destino.Pais</div>
-                    }
+            <div class="card d-flex flex-column" style="width: 20em;">
+                <div class="card-header 
+                            bg-primary text-light
+                            d-flex flex-column 
+                            p-2 gap-2">
+                    <a class="page-link" asp-page="/RealizarReserva" asp-route-pacoteId="@pacote.Id">
+                        <strong class="text-capitalize">@pacote.Titulo</strong>
+                    </a>
+                </div>
+                <div class="card-body p-2 flex-column gap-2">
+                    <span class="text-success">R$ @pacote.Preco.ToString("F2")</span>
+                    <div class="d-flex flex-row flex-wrap gap-1">
+                        @foreach (var destino in pacote.Destinos)
+                        {
+                            <div class="badge bg-info">@destino.Nome | @destino.Pais</div>
+                        }
+                    </div>
                 </div>
             </div>
         }
