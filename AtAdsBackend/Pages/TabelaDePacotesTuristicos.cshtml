@@ -1,0 +1,41 @@
+@page "/pacotesTuristicos"
+@model AtAdsBackend.Pages.TabelaDePacotesTuristicos
+
+@{
+    ViewData["Title"] = "Tabela de Destinos";
+}
+
+<div class="container">
+    <h2 class="text-center">Tabela de Pacotes Turísticos</h2>
+    <table class="table table-bordered table-striped">
+        <thead>
+        <tr>
+            <th>Título</th>
+            <th>Preço</th>
+            <th>Capacidade Máxima</th>
+            <th>Reservas</th>
+            <th>Data de Início</th>
+            <th>Destinos</th>
+            <th>Opções</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var pacoteTuristico in Model.PacotesTuristicos)
+        {
+            <tr>
+                <td>@pacoteTuristico.Titulo</td>
+                <td>R$ @pacoteTuristico.Preco.ToString("F2")</td>
+                <td>@pacoteTuristico.CapacidadeMaxima</td>
+                <td>@pacoteTuristico.DataInicio.ToShortTimeString()</td>
+                <td>@pacoteTuristico.Reservas.Count</td>
+                <td>
+                    @string.Join(", ",  pacoteTuristico.Destinos.Select(d => d.Nome))
+                </td>
+                <td>
+                    <a>Editar</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
