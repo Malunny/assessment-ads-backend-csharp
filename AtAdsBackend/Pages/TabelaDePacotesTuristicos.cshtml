@@ -35,7 +35,7 @@
                     @string.Join(", ",  pacoteTuristico.Destinos.Select(d => d.Nome))
                 </td>
                 <td>
-                    <a>Editar</a>
+                    <a asp-page="/ControleDePacoteTuristico" asp-route-pacoteId="@pacoteTuristico.Id">Editar</a>
                 </td>
             </tr>
         }
