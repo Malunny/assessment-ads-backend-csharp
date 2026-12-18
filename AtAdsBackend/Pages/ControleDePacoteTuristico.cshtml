@@ -1,0 +1,39 @@
+@page "/pacotesTuristicos/controle/{pacoteId:int}"
+@model AtAdsBackend.Pages.ControleDePacoteTuristico
+
+@{
+    ViewData["Title"] = "Controle de Pacote Turístico";
+}
+
+<div class="container-sm">
+    <form method="post" class="d-flex gap-2 flex-column">
+        <label for="titulo" class="form-label">Título</label>
+        <input type="text" asp-for="PedidoDeSalvarPacoteTuristico.Titulo" id="titulo" class="form-control"/>
+        <span asp-validation-for="PedidoDeSalvarPacoteTuristico.Titulo" class="text-danger-emphasis"></span>
+        <label for="preco" class="form-label">Preço</label>
+        <input type="number" min="1" step="any" asp-for="PedidoDeSalvarPacoteTuristico.Preco" id="preco" class="form-control"/>
+        <span asp-validation-for="PedidoDeSalvarPacoteTuristico.Preco" class="text-danger-emphasis"></span>
+        <label for="capacidadeMaxima" class="form-label">Capacidade Máxima</label>
+        <input type="number" min="1" step="1"
+               asp-for="PedidoDeSalvarPacoteTuristico.CapacidadeMaxima"
+               id="capacidadeMaxima"
+               class="form-control"/>
+        <span asp-validation-for="PedidoDeSalvarPacoteTuristico.CapacidadeMaxima" class="text-danger-emphasis"></span>
+        <label for="dataInicio" class="form-label">Data de Início</label>
+        <input type="datetime-local" asp-for="PedidoDeSalvarPacoteTuristico.DataInicio" id="dataInicio" class="form-control"/>
+        <span asp-validation-for="PedidoDeSalvarPacoteTuristico.DataInicio" class="text-danger-emphasis"></span>
+        <label for="destinosIds" class="form-label">Destinos</label>
+        <span class="text-info">para selecionar mais de um clique segurando control.</span>
+        <select asp-for="PedidoDeSalvarPacoteTuristico.DestinosIds"
+                asp-items="Model.OpcoesDeDestino"
+                size="5"
+                id="destinosIds"
+                multiple="multiple"
+                aria-multiselectable="true"
+                class="form-select">
+        </select>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <span class="text-danger">@Model.TempData["Erro"]</span>
+        <span class="text-success">@Model.TempData["Sucesso"]</span>
+    </form>
+</div>
