@@ -4,3 +4,13 @@
 @{
     ViewData["Title"] = "Controle de Destinos";
 }
+
+<div class="container">
+    <form method="post" class="d-flex gap-2 flex-column">
+        <label for="nome" class="form-label">Nome</label>
+        <input type="text" asp-for="PedidoDeSalvarDestino.Nome" id="nome" class="form-control"/>
+        <label for="pais" class="form-label">País</label>
+        <input type="text" asp-for="PedidoDeSalvarDestino.Pais" id="pais" class="form-control"/>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+    </form>
+</div>
