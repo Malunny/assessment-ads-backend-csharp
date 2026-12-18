@@ -3,8 +3,3 @@ obj/
 /packages/
 riderModule.iml
 /_ReSharper.Caches/
-# Project exclude paths
-/AtAdsBackend/wwwroot/lib/bootstrap/dist/
-/AtAdsBackend/wwwroot/lib/jquery/dist/
-/AtAdsBackend/wwwroot/lib/jquery-validation/dist/
-/AtAdsBackend/wwwroot/lib/jquery-validation-unobtrusive/dist/
