@@ -16,20 +16,27 @@ public class RealizarReserva(ReservaServico reservaServico,
     public int PacotePreSelecionado { get; set; } = 0;
     public void OnGet(int pacoteId)
     {
-        PacoteTuristicos = pacoteTuristicoServico.PegarTodos();
-        Clientes = clienteServico.PegarTodos();
-        PacotePreSelecionado = pacoteId;
+       AlimentarDados(pacoteId);
     }
 
     public void OnPost()
     {
         try
         {
+            AlimentarDados();
             reservaServico.ReservarPacoteParaCliente(PedidoReserva);
         }
         catch (Exception ex)
         {
             TempData["Erro"] = ex.Message;
         }
+    }
+
+    private void AlimentarDados(int pacoteId = 0)
+    {
+        PacoteTuristicos = pacoteTuristicoServico.PegarTodos();
+        Clientes = clienteServico.PegarTodos();
+        if (pacoteId != 0)
+            PacotePreSelecionado = pacoteId;
     }
 }
