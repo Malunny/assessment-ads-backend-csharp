@@ -13,6 +13,14 @@
         <label for="preco" class="form-label">Preço</label>
         <input type="number" min="1" step="any" asp-for="PedidoDeSalvarPacoteTuristico.Preco" id="preco" class="form-control"/>
         <span asp-validation-for="PedidoDeSalvarPacoteTuristico.Preco" class="text-danger-emphasis"></span>
+        <label for="aplicarDesconto">Aplicar Desconto</label>
+        <select id="aplicarDesconto" class="form-select" asp-for="NomeDoCalculadorDeDescontoEscolhido">
+            <option value="">Nenhum</option>
+            @foreach (var nomeDescontador in Model.CalculadoresDeDesconto.Keys)
+            {
+                <option value="@nomeDescontador">@nomeDescontador</option>
+            }
+        </select>
         <label for="capacidadeMaxima" class="form-label">Capacidade Máxima</label>
         <input type="number" min="1" step="1"
                asp-for="PedidoDeSalvarPacoteTuristico.CapacidadeMaxima"

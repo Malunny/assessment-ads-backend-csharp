@@ -8,9 +8,11 @@ namespace AtAdsBackend.Pages;
 
 public class RealizarReserva(ReservaServico reservaServico, 
     PacoteTuristicoServico pacoteTuristicoServico,
-    ClienteServico clienteServico) : PageModel
+    ClienteServico clienteServico,
+    EscritoresDeMensagemServico escritoresDeMensagemServico) : PageModel
 {
     [BindProperty] public PedidoReserva PedidoReserva { get; set; } = new();
+    private Action<string> _escreverMensagem;
     public List<PacoteTuristico> PacoteTuristicos { get; set; } = new();
     public List<Cliente> Clientes { get; set; } = new();
     public int PacotePreSelecionado { get; set; } = 0;
@@ -23,12 +25,21 @@ public class RealizarReserva(ReservaServico reservaServico,
     {
         try
         {
+            _escreverMensagem = escritoresDeMensagemServico.LogToFile;
+            _escreverMensagem += escritoresDeMensagemServico.LogToConsole;
             AlimentarDados();
             reservaServico.ReservarPacoteParaCliente(PedidoReserva);
+            _escreverMensagem(
+                $"Reserva de cliente {PedidoReserva.ClienteId} realizada para pacote {PedidoReserva.PacoteTuristicoId}.");
         }
         catch (Exception ex)
         {
             TempData["Erro"] = ex.Message;
+        }
+        finally
+        {
+            _escreverMensagem -= escritoresDeMensagemServico.LogToFile;
+            _escreverMensagem -= escritoresDeMensagemServico.LogToConsole;
         }
     }
 

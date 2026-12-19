@@ -1,34 +1,43 @@
-using AtAdsBackend;
-using AtAdsBackend.Servicos;
+    using AtAdsBackend;
+    using AtAdsBackend.Servicos;
 
-var builder = WebApplication.CreateBuilder(args);
+    var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddRazorPages();
-builder.Services.AddDbContext<ContextoDados>();
-builder.Services.AddTransient<ClienteServico>();
-builder.Services.AddTransient<PacoteTuristicoServico>();
-builder.Services.AddTransient<ReservaServico>();
-builder.Services.AddTransient<DestinoServico>();
+    Projeto.Diretorio = builder.Environment.ContentRootPath;
 
-var app = builder.Build();
+    // Add services to the container.
+    builder.Services.AddRazorPages();
+    builder.Services.AddDbContext<ContextoDados>();
+    builder.Services.AddTransient<ClienteServico>();
+    builder.Services.AddTransient<PacoteTuristicoServico>();
+    builder.Services.AddTransient<ReservaServico>();
+    builder.Services.AddTransient<DestinoServico>();
+    builder.Services.AddTransient<EscritoresDeMensagemServico>();
+    builder.Services.AddTransient<DescontoServico>();
 
-// Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
-}
+    var app = builder.Build();
 
-app.UseHttpsRedirection();
+    // Configure the HTTP request pipeline.
+    if (!app.Environment.IsDevelopment())
+    {
+        app.UseExceptionHandler("/Error");
+        // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+        app.UseHsts();
+    }
 
-app.UseRouting();
+    app.UseHttpsRedirection();
 
-app.UseAuthorization();
+    app.UseRouting();
 
-app.MapStaticAssets();
-app.MapRazorPages()
-    .WithStaticAssets();
+    app.UseAuthorization();
 
-app.Run();
+    app.MapStaticAssets();
+    app.MapRazorPages()
+        .WithStaticAssets();
+
+    app.Run();
+
+    public static class Projeto
+    {
+        public static string Diretorio = "";
+    }

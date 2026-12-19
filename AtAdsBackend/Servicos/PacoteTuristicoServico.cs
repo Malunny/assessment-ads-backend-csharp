@@ -32,6 +32,11 @@ public class PacoteTuristicoServico
         return pacote;
     }
 
+    public void DescontarValorDePacote(PacoteTuristico pacoteTuristico, CalculateDelegate calculadorDesconto)
+    {
+        pacoteTuristico.Preco = calculadorDesconto(pacoteTuristico.Preco);
+    }
+
     public void SalvarPacotePorPedido(PedidoDeSalvarPacoteTuristico pedido)
     {
         PacoteTuristico pacoteTuristico;

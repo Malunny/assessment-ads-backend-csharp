@@ -8,14 +8,22 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 namespace AtAdsBackend.Pages;
 
 public class ControleDePacoteTuristico(PacoteTuristicoServico pacoteTuristicoServico,
-    DestinoServico destinoServico) : PageModel
+    DestinoServico destinoServico,
+    DescontoServico descontoServico) : PageModel
 {
     [BindProperty] public PedidoDeSalvarPacoteTuristico PedidoDeSalvarPacoteTuristico { get; set; } = new();
+    public Dictionary<string, CalculateDelegate> CalculadoresDeDesconto { get; set; } = new();
+    [BindProperty] public string NomeDoCalculadorDeDescontoEscolhido { get; set; }
     public List<SelectListItem> OpcoesDeDestino { get; set; } = new();
     public void OnGet(int pacoteId)
     {
+        CalculadoresDeDesconto = descontoServico.GerarDescontadores();
         try
         {
+            if (!string.IsNullOrEmpty(NomeDoCalculadorDeDescontoEscolhido))
+                PedidoDeSalvarPacoteTuristico.Preco = CalculadoresDeDesconto
+                        [NomeDoCalculadorDeDescontoEscolhido](PedidoDeSalvarPacoteTuristico.Preco);
+            
             if (pacoteId != 0)
                 PedidoDeSalvarPacoteTuristico = new PedidoDeSalvarPacoteTuristico
                     (pacoteTuristicoServico.PegarPorId(pacoteId));
@@ -28,12 +36,18 @@ public class ControleDePacoteTuristico(PacoteTuristicoServico pacoteTuristicoSer
         }
     }
 
-    public void OnPost(int pacoteId)
+    public IActionResult OnPost(int pacoteId)
     {
         if (!ModelState.IsValid)
-            return;
+            return Page();
+        
+        CalculadoresDeDesconto = descontoServico.GerarDescontadores();
         try
         {
+            if (!string.IsNullOrEmpty(NomeDoCalculadorDeDescontoEscolhido))
+                PedidoDeSalvarPacoteTuristico.Preco = CalculadoresDeDesconto
+                    [NomeDoCalculadorDeDescontoEscolhido](PedidoDeSalvarPacoteTuristico.Preco);
+            
             CarregarOpcoesDeDestinos();
             PedidoDeSalvarPacoteTuristico.Id = pacoteId;
             pacoteTuristicoServico.SalvarPacotePorPedido(PedidoDeSalvarPacoteTuristico);
@@ -43,6 +57,8 @@ public class ControleDePacoteTuristico(PacoteTuristicoServico pacoteTuristicoSer
         {
             TempData["Erro"] = ex.Message;
         }
+
+        return Page();
     }
 
     private void CarregarOpcoesDeDestinos()
