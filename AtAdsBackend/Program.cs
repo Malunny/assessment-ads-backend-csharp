@@ -12,7 +12,7 @@
     builder.Services.AddTransient<PacoteTuristicoServico>();
     builder.Services.AddTransient<ReservaServico>();
     builder.Services.AddTransient<DestinoServico>();
-    builder.Services.AddTransient<EscritoresDeMensagemServico>();
+    builder.Services.AddTransient<MensagemServico>();
     builder.Services.AddTransient<DescontoServico>();
 
     var app = builder.Build();

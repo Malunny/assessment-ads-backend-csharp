@@ -1,0 +1,19 @@
+﻿@page "/mensagens"
+@model AtAdsBackend.Pages.LerMensagensEmArquivo
+
+@{
+    ViewData["Title"] = "Leitor de Mensagens";
+}
+
+<div class="container">
+    <h2 class="text-center">Mensagens</h2>
+    <ul>
+        @foreach (var mensagem in Model.Mensagens)
+        {
+            @if (!string.IsNullOrEmpty(mensagem))
+            {
+                <li>@mensagem</li>
+            }
+        }
+    </ul>
+</div>

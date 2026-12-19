@@ -9,7 +9,7 @@ namespace AtAdsBackend.Pages;
 public class RealizarReserva(ReservaServico reservaServico, 
     PacoteTuristicoServico pacoteTuristicoServico,
     ClienteServico clienteServico,
-    EscritoresDeMensagemServico escritoresDeMensagemServico) : PageModel
+    MensagemServico mensagemServico) : PageModel
 {
     [BindProperty] public PedidoReserva PedidoReserva { get; set; } = new();
     [BindProperty] public int QuantidadeDias { get; set; } = 1;
@@ -30,8 +30,8 @@ public class RealizarReserva(ReservaServico reservaServico,
     {
         try
         {
-            _escreverMensagem = escritoresDeMensagemServico.LogToFile;
-            _escreverMensagem += escritoresDeMensagemServico.LogToConsole;
+            _escreverMensagem = mensagemServico.LogToFile;
+            _escreverMensagem += mensagemServico.LogToConsole;
             AlimentarDados(PedidoReserva.PacoteTuristicoId);
             var aoUltrapassarMaximoDeReservas = () =>
             {
@@ -47,8 +47,8 @@ public class RealizarReserva(ReservaServico reservaServico,
         }
         finally
         {
-            _escreverMensagem -= escritoresDeMensagemServico.LogToFile;
-            _escreverMensagem -= escritoresDeMensagemServico.LogToConsole;
+            _escreverMensagem -= mensagemServico.LogToFile;
+            _escreverMensagem -= mensagemServico.LogToConsole;
         }
     }
 
