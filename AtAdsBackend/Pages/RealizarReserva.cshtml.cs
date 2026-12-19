@@ -12,10 +12,15 @@ public class RealizarReserva(ReservaServico reservaServico,
     EscritoresDeMensagemServico escritoresDeMensagemServico) : PageModel
 {
     [BindProperty] public PedidoReserva PedidoReserva { get; set; } = new();
+    [BindProperty] public int QuantidadeDias { get; set; } = 1;
     private Action<string> _escreverMensagem;
     public List<PacoteTuristico> PacoteTuristicos { get; set; } = new();
     public List<Cliente> Clientes { get; set; } = new();
     public int PacotePreSelecionado { get; set; } = 0;
+    public PacoteTuristico? PacoteSelecionado { get; private set; }
+    public Func<int, int, decimal> CalcularValorTotal { get; private set; } =
+        (_, _) => 0;
+
     public void OnGet(int pacoteId)
     {
        AlimentarDados(pacoteId);
@@ -27,7 +32,7 @@ public class RealizarReserva(ReservaServico reservaServico,
         {
             _escreverMensagem = escritoresDeMensagemServico.LogToFile;
             _escreverMensagem += escritoresDeMensagemServico.LogToConsole;
-            AlimentarDados();
+            AlimentarDados(PedidoReserva.PacoteTuristicoId);
             reservaServico.ReservarPacoteParaCliente(PedidoReserva);
             _escreverMensagem(
                 $"Reserva de cliente {PedidoReserva.ClienteId} realizada para pacote {PedidoReserva.PacoteTuristicoId}.");
@@ -43,11 +48,28 @@ public class RealizarReserva(ReservaServico reservaServico,
         }
     }
 
+    public void OnPostCalcularValor()
+    {
+        AlimentarDados(PedidoReserva.PacoteTuristicoId);
+    }
+
     private void AlimentarDados(int pacoteId = 0)
     {
         PacoteTuristicos = pacoteTuristicoServico.PegarTodos();
         Clientes = clienteServico.PegarTodos();
-        if (pacoteId != 0)
-            PacotePreSelecionado = pacoteId;
+
+        PacotePreSelecionado = pacoteId != 0
+            ? pacoteId
+            : PacoteTuristicos.FirstOrDefault()?.Id ?? 0;
+
+        PacoteSelecionado = PacoteTuristicos.FirstOrDefault(pacote => pacote.Id == PacotePreSelecionado);
+        if (PacoteSelecionado is null)
+            return;
+
+        var pacoteSelecionado = PacoteSelecionado;
+        CalcularValorTotal = (vagas, quantidadeDias) =>
+            vagas * quantidadeDias * pacoteSelecionado.Preco;
+
+        PedidoReserva.PacoteTuristicoId = pacoteSelecionado.Id;
     }
 }

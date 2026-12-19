@@ -16,14 +16,25 @@
             {
                 @if (pacoteTuristico.Id == Model.PacotePreSelecionado)
                 {
-                    <option value="@pacoteTuristico.Id">@pacoteTuristico.Titulo - R$ @pacoteTuristico.Preco.ToString("F2")</option>
+                    <option selected value="@pacoteTuristico.Id">@pacoteTuristico.Titulo - R$ @pacoteTuristico.Preco.ToString("F2")</option>
                 }
                 else
                 {
-                    <option selected value="@pacoteTuristico.Id">@pacoteTuristico.Titulo - R$ @pacoteTuristico.Preco.ToString("F2")</option>
+                    <option value="@pacoteTuristico.Id">@pacoteTuristico.Titulo - R$ @pacoteTuristico.Preco.ToString("F2")</option>
                 }
             }
         </select>
+        <label for="quantidadeDias" class="form-label">Quantidade de dias</label>
+        <input type="number" min="1" asp-for="QuantidadeDias" id="quantidadeDias" class="form-control"/>
+        @if (Model.PacoteSelecionado is not null)
+        {
+            <span class="text-success">
+                Valor total: R$
+                @Model.CalcularValorTotal(
+                    1,
+                    Model.QuantidadeDias).ToString("F2")
+            </span>
+        }
         <label for="clienteId" class="form-label">Cliente</label>
         <select asp-for="PedidoReserva.ClienteId" id="clienteId" class="form-control">
             @foreach (var cliente in Model.Clientes)
@@ -31,6 +42,7 @@
                 <option value="@cliente.Id">@cliente.Nome - @cliente.Email</option>
             }
         </select>
+        <button type="submit" asp-page-handler="CalcularValor" class="btn btn-secondary">Calcular valor</button>
         <button type="submit" class="btn btn-primary">Realizar</button>
         <span class="text-danger">@TempData["Erro"]</span>
     </form>
