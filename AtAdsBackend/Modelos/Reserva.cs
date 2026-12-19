@@ -8,4 +8,10 @@ public class Reserva
     public int PacoteTuristicoId { get; set; }
     public PacoteTuristico PacoteTuristico { get; set; }
     public DateTime DataReserva { get; set; }
+    public event Action CapacityReached;
+
+    public void EmitirCapacidadeMaximaAlcancada()
+    {
+        CapacityReached?.Invoke();
+    }
 }

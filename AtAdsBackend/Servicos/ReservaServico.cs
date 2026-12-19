@@ -22,7 +22,7 @@ public class ReservaServico
         return reservas;
     }
     
-    public void ReservarPacoteParaCliente(PedidoReserva pedidoReserva)
+    public void ReservarPacoteParaCliente(PedidoReserva pedidoReserva, Action aoUltrapassarMaximoDeReservas)
     {
         var cliente = _clienteServico.PegarPorId(pedidoReserva.ClienteId);
         
@@ -33,11 +33,6 @@ public class ReservaServico
         GarantirReservaDePacoteDisponivel(pacoteTuristico);
         GarantirDataDeReservaValida(pedidoReserva);
         
-        RealizarReserva(pedidoReserva);
-    }
-
-    private void RealizarReserva(PedidoReserva pedidoReserva)
-    {
         var reserva = new Reserva
         {
             ClienteId = pedidoReserva.ClienteId,
@@ -45,10 +40,17 @@ public class ReservaServico
             PacoteTuristicoId = pedidoReserva.PacoteTuristicoId
         };
         
+        reserva.CapacityReached += aoUltrapassarMaximoDeReservas;
+
+        if (pacoteTuristico.CapacidadeMaxima == pacoteTuristico.Reservas.Count)
+        {
+            reserva.EmitirCapacidadeMaximaAlcancada();
+            return;
+        }
+        
         _contextoDados.Reservas.Add(reserva);
         _contextoDados.SaveChanges();
     }
-    
 
     private void GarantirPacoteNaoReservadoNaData(IEnumerable<Reserva> reservasDoCliente, PedidoReserva pedidoReserva)
     {

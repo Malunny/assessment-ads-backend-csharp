@@ -13,7 +13,7 @@ public class ControleDePacoteTuristico(PacoteTuristicoServico pacoteTuristicoSer
 {
     [BindProperty] public PedidoDeSalvarPacoteTuristico PedidoDeSalvarPacoteTuristico { get; set; } = new();
     public Dictionary<string, CalculateDelegate> CalculadoresDeDesconto { get; set; } = new();
-    [BindProperty] public string NomeDoCalculadorDeDescontoEscolhido { get; set; }
+    public string NomeDoCalculadorDeDescontoEscolhido { get; set; }
     public List<SelectListItem> OpcoesDeDestino { get; set; } = new();
     public void OnGet(int pacoteId)
     {
@@ -39,7 +39,10 @@ public class ControleDePacoteTuristico(PacoteTuristicoServico pacoteTuristicoSer
     public IActionResult OnPost(int pacoteId)
     {
         if (!ModelState.IsValid)
+        {
+            ViewData["Erro"] = "Houve um erro de validação dos itens";
             return Page();
+        }
         
         CalculadoresDeDesconto = descontoServico.GerarDescontadores();
         try

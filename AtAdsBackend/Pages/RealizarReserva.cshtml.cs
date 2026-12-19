@@ -33,7 +33,11 @@ public class RealizarReserva(ReservaServico reservaServico,
             _escreverMensagem = escritoresDeMensagemServico.LogToFile;
             _escreverMensagem += escritoresDeMensagemServico.LogToConsole;
             AlimentarDados(PedidoReserva.PacoteTuristicoId);
-            reservaServico.ReservarPacoteParaCliente(PedidoReserva);
+            var aoUltrapassarMaximoDeReservas = () =>
+            {
+                TempData["Aviso"] = "O pacote ultrapassou a capacidade de reservas.";
+            };
+            reservaServico.ReservarPacoteParaCliente(PedidoReserva, aoUltrapassarMaximoDeReservas);
             _escreverMensagem(
                 $"Reserva de cliente {PedidoReserva.ClienteId} realizada para pacote {PedidoReserva.PacoteTuristicoId}.");
         }
