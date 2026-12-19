@@ -1,10 +1,11 @@
 using AtAdsBackend.Servicos;
 using AtAdsBackend.Servicos.Pedidos;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace AtAdsBackend.Pages;
-
+[Authorize]
 public class CadastrarCliente(ClienteServico clienteServico) : PageModel
 {
     [BindProperty] public PedidoDeCasdastroDeCliente PedidoDeCadastro { get; set; }

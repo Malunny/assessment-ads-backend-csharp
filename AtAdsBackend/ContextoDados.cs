@@ -9,6 +9,7 @@ public class ContextoDados : DbContext
     public DbSet<Destino> Destinos { get; set; }
     public DbSet<Reserva> Reservas { get; set; }
     public DbSet<PacoteTuristico> PacotesTuristicos { get; set; }
+    public DbSet<Usuario> Usuarios { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -50,6 +51,27 @@ public class ContextoDados : DbContext
             context.Set<Destino>().AddRange(destinos);
             context.Set<PacoteTuristico>().AddRange(pacotesTuristicos);
 
+            if (!context.Set<Usuario>().Any())
+            {
+                context.Set<Usuario>().AddRange(
+                    new Usuario
+                    {
+                        Id = 1,
+                        Nome = "Ana Trabalhadora",
+                        Email = "ana.trabalhadora@kiki.com",
+                        Senha = "Kiki123!",
+                        Perfil = "Trabalhador"
+                    },
+                    new Usuario
+                    {
+                        Id = 2,
+                        Nome = "Bruno Trabalhador",
+                        Email = "bruno.trabalhador@kiki.com",
+                        Senha = "Kiki456!",
+                        Perfil = "Trabalhador"
+                    });
+            }
+
             context.SaveChanges();
         });
         base.OnConfiguring(optionsBuilder);
@@ -79,6 +101,27 @@ public class ContextoDados : DbContext
             .HasKey(c => c.Id);
         modelBuilder.Entity<PacoteTuristico>()
             .Property(c => c.Id);
+
+        modelBuilder.Entity<Usuario>()
+            .HasKey(usuario => usuario.Id);
+        modelBuilder.Entity<Usuario>()
+            .Property(usuario => usuario.Id)
+            .UseAutoincrement();
+        modelBuilder.Entity<Usuario>()
+            .HasIndex(usuario => usuario.Email)
+            .IsUnique();
+
+        modelBuilder.Entity<Destino>()
+            .HasMany(destino => destino.PacoteTuristicos)
+            .WithMany(pacote => pacote.Destinos);
+
+        modelBuilder.Entity<Cliente>()
+            .HasMany(cliente => cliente.Reservas)
+            .WithOne(reserva => reserva.Cliente);
+        
+        modelBuilder.Entity<Reserva>()
+            .HasOne(reserva => reserva.PacoteTuristico)
+            .WithMany(pacote => pacote.Reservas);
         
         base.OnModelCreating(modelBuilder);
     }

@@ -1,12 +1,13 @@
 using AtAdsBackend.Modelos;
 using AtAdsBackend.Servicos;
 using AtAdsBackend.Servicos.Pedidos;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AtAdsBackend.Pages;
-
+[Authorize]
 public class ControleDePacoteTuristico(PacoteTuristicoServico pacoteTuristicoServico,
     DestinoServico destinoServico,
     DescontoServico descontoServico) : PageModel

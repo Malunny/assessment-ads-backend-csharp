@@ -1,5 +1,7 @@
     using AtAdsBackend;
     using AtAdsBackend.Servicos;
+    using Microsoft.AspNetCore.Authentication.Cookies;
+    using Microsoft.EntityFrameworkCore;
 
     var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +9,15 @@
 
     // Add services to the container.
     builder.Services.AddRazorPages();
+    builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+        .AddCookie(options =>
+        {
+            options.LoginPath = "/login";
+            options.AccessDeniedPath = "/login";
+            options.ExpireTimeSpan = TimeSpan.FromHours(8);
+        });
+    
+    builder.Services.AddAuthorization();
     builder.Services.AddDbContext<ContextoDados>();
     builder.Services.AddTransient<ClienteServico>();
     builder.Services.AddTransient<PacoteTuristicoServico>();
@@ -29,6 +40,7 @@
 
     app.UseRouting();
 
+    app.UseAuthentication();
     app.UseAuthorization();
 
     app.MapStaticAssets();
